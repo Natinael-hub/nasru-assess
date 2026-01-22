@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --card: 248 250 252;
+  --border: 226 232 240;
+  --accent: 34 211 238;
+  --accent-2: 103 232 249;
+}
+
+body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
+.neon-glow { box-shadow: 0 0 0 1px rgba(34,211,238,0.35), 0 10px 30px rgba(34,211,238,0.12); }
