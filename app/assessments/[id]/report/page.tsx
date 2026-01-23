@@ -2,13 +2,12 @@ import { Nav } from "@/components/Nav";
 import { supabaseServer } from "@/lib/supabase/server";
 import { buildReportSummary } from "@/lib/assessment/report";
 import { ReportPreview } from "@/components/ReportPreview";
-import { requireUser } from "@/lib/auth/requireUser";
 
-export default async function ReportPage({ params }: { params: { id: string } }) {
-  await requireUser();
+export default async function ReportPage(props: any) {
+  const params = await props?.params; // Next 15 safe
+  const assessmentId = String(params?.id);
 
   const supabase = await supabaseServer();
-  const assessmentId = params.id;
 
   const { data: assessment } = await supabase
     .from("assessments")
@@ -41,9 +40,7 @@ export default async function ReportPage({ params }: { params: { id: string } })
     <>
       <Nav />
       <main className="mx-auto max-w-5xl p-6">
-        <div className="nasru-card p-6">
-          <ReportPreview summary={summary} assessmentId={assessmentId} />
-        </div>
+        <ReportPreview summary={summary} assessmentId={assessmentId} />
       </main>
     </>
   );
