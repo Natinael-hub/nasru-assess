@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { supabaseServer } from "@/lib/supabase/server";
+import { requireUser } from "@/lib/auth/requireUser";
 
 export default async function ClientsPage() {
+  // 🔐 AUTH GUARD — MUST BE FIRST
+  await requireUser();
+
   const supabase = await supabaseServer();
 
   const { data: clients } = await supabase
@@ -35,20 +39,20 @@ export default async function ClientsPage() {
             <Link
               key={c.id}
               href={`/clients/${c.id}`}
-              className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-5 shadow-sm hover:bg-white"
+              className="nasru-card p-5"
             >
               <div className="font-medium">{c.name}</div>
-              <div className="mt-1 text-sm text-[rgb(var(--muted))]">
+              <div className="mt-1 text-sm nasru-muted">
                 {c.industry || "—"} • {c.employee_count ?? "—"} employees
               </div>
-              <div className="mt-1 text-xs text-[rgb(var(--muted))]">
+              <div className="mt-1 text-xs nasru-muted">
                 Created {new Date(c.created_at).toISOString().slice(0, 10)}
               </div>
             </Link>
           ))}
 
           {(!clients || clients.length === 0) && (
-            <div className="rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-6 text-sm text-[rgb(var(--muted))]">
+            <div className="nasru-card p-6 text-sm nasru-muted">
               No clients yet.
             </div>
           )}
