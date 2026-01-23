@@ -3,13 +3,26 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { buildReportSummary } from "@/lib/assessment/report";
 import { ReportPreview } from "@/components/ReportPreview";
 
-export default async function ReportPage({ params }: { params: { id: string } }) {
+export default async function ReportPage({ params }: { params: any }) {
   const supabase = supabaseServer();
-  const assessmentId = params.id;
+  const assessmentId = params.id as string;
 
-  const { data: assessment } = await supabase.from("assessments").select("id, client_id, assessor_name, scope, created_at").eq("id", assessmentId).single();
-  const { data: client } = await supabase.from("clients").select("name").eq("id", assessment!.client_id).single();
-  const { data: answers } = await supabase.from("assessment_answers").select("question_id, answer_value").eq("assessment_id", assessmentId);
+  const { data: assessment } = await supabase
+    .from("assessments")
+    .select("id, client_id, assessor_name, scope, created_at")
+    .eq("id", assessmentId)
+    .single();
+
+  const { data: client } = await supabase
+    .from("clients")
+    .select("name")
+    .eq("id", assessment!.client_id)
+    .single();
+
+  const { data: answers } = await supabase
+    .from("assessment_answers")
+    .select("question_id, answer_value")
+    .eq("assessment_id", assessmentId);
 
   const map: Record<string, string> = {};
   for (const a of answers || []) map[a.question_id] = a.answer_value;
