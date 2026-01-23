@@ -61,7 +61,9 @@ function ReportPDF({ summary }: { summary: any }) {
   );
 }
 
-export async function GET(_: Request, { params }: { params: { assessmentId: string } }) {
+export async function GET(request: Request, context: any) {
+  const assessmentId = context.params.assessmentId as string;
+
   const supabase = supabaseServer();
   const assessmentId = params.assessmentId;
 
