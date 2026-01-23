@@ -3,7 +3,8 @@ import { Nav } from "@/components/Nav";
 import { supabaseServer } from "@/lib/supabase/server";
 
 export default async function ClientDetail({ params }: { params: any }) {
-  const supabase = supabaseServer();
+  const supabase = await supabaseServer();
+
   const clientId = params.id as string;
   const { data: client } = await supabase.from("clients").select("*").eq("id", clientId).single();
   const { data: assessments } = await supabase.from("assessments").select("id,title,status,created_at").eq("client_id", clientId).order("created_at", { ascending: false });
