@@ -62,7 +62,8 @@ function ReportPDF({ summary }: { summary: any }) {
 }
 
 export async function GET(request: Request, context: any) {
-  const supabase = supabaseServer();
+  const supabase = await supabaseServer();
+
   const assessmentId = context.params.assessmentId as string;
 
   const { data: assessment } = await supabase.from("assessments").select("id, client_id, assessor_name, scope, created_at").eq("id", assessmentId).single();
