@@ -2,15 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: 255 255 255;
-  --fg: 15 23 42;
-  --muted: 100 116 139;
-  --card: 248 250 252;
-  --border: 226 232 240;
-  --accent: 34 211 238;
-  --accent-2: 103 232 249;
+:root{
+  color-scheme: dark;
+
+  /* Nasru dark + neon theme (matches your secure.html vibe) */
+  --bg: 14 21 38;          /* #0e1526 */
+  --fg: 226 232 240;       /* slate-200 */
+  --muted: 148 163 184;    /* slate-400 */
+  --card: 255 255 255;     /* used with alpha in cards */
+  --border: 103 232 249;   /* neon */
+  --accent: 34 211 238;    /* brand */
+  --accent-2: 103 232 249; /* neon */
 }
 
-body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
-.neon-glow { box-shadow: 0 0 0 1px rgba(34,211,238,0.35), 0 10px 30px rgba(34,211,238,0.12); }
+/* Global */
+body{
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* Neon glow (keep) */
+.neon-glow{
+  box-shadow: 0 0 0 1px rgba(34,211,238,0.35), 0 10px 30px rgba(34,211,238,0.12);
+}
+
+/* Nasru UI helpers */
+.nasru-glass{
+  background: rgba(20,28,48,0.45);
+  backdrop-filter: blur(12px);
+}
+
+.nasru-card{
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(103,232,249,0.14);
+  border-radius: 16px;
+}
+
+.nasru-card:hover{
+  box-shadow: 0 0 0 1px rgba(103,232,249,0.35), 0 10px 40px -10px rgba(103,232,249,0.25);
+}
+
+.nasru-neon-text{
+  text-shadow: 0 0 10px rgba(103,232,249,0.35), 0 0 30px rgba(103,232,249,0.25);
+}
+
+.nasru-muted{
+  color: rgb(var(--muted));
+}
+
+.nasru-btn{
+  border-radius: 14px;
+  background: rgb(var(--accent));
+  color: #0b1220;
+  font-weight: 700;
+}
+
+.nasru-btn:hover{
+  opacity: .92;
+}
+
+/* Optional: smoother text */
+html, body{
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
