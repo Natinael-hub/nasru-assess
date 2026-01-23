@@ -4,7 +4,8 @@ import { buildReportSummary } from "@/lib/assessment/report";
 import { ReportPreview } from "@/components/ReportPreview";
 
 export default async function ReportPage({ params }: { params: any }) {
-  const supabase = supabaseServer();
+  const supabase = await supabaseServer();
+
   const assessmentId = params.id as string;
 
   const { data: assessment } = await supabase.from("assessments").select("id, client_id, assessor_name, scope, created_at").eq("id", assessmentId).single();
