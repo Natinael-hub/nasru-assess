@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { supabaseServer } from "@/lib/supabase/server";
-import { requireUser } from "@/lib/auth/requireUser";
 
-export default async function ClientDetail({ params }: { params: { id: string } }) {
-  await requireUser();
+export default async function ClientDetail(props: any) {
+  const params = await props?.params; // Next 15 safe
+  const clientId = String(params?.id);
 
   const supabase = await supabaseServer();
-  const clientId = params.id;
 
-  const { data: client } = await supabase.from("clients").select("*").eq("id", clientId).single();
+  const { data: client } = await supabase
+    .from("clients")
+    .select("*")
+    .eq("id", clientId)
+    .single();
+
   const { data: assessments } = await supabase
     .from("assessments")
     .select("id,title,status,created_at")
@@ -38,12 +42,12 @@ export default async function ClientDetail({ params }: { params: { id: string } 
 
         <h3 className="mt-6 text-lg font-semibold">Assessments</h3>
 
-        <div className="mt-2 grid gap-3">
+        <div className="mt-3 grid gap-3">
           {(assessments || []).map((a: any) => (
             <Link
               key={a.id}
               href={`/assessments/${a.id}/wizard`}
-              className="nasru-card p-5"
+              className="nasru-card p-5 hover:bg-white/10 transition"
             >
               <div className="font-medium">{a.title}</div>
               <div className="mt-1 text-sm nasru-muted">
@@ -53,7 +57,9 @@ export default async function ClientDetail({ params }: { params: { id: string } 
           ))}
 
           {(!assessments || assessments.length === 0) && (
-            <div className="nasru-card p-6 text-sm nasru-muted">No assessments yet.</div>
+            <div className="nasru-card p-6 text-sm nasru-muted">
+              No assessments yet.
+            </div>
           )}
         </div>
       </main>
